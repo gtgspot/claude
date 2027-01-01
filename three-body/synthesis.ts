@@ -116,7 +116,10 @@ export async function runSynthesis(
       thinking: { type: "adaptive" },
       system:
         "You are the De Novo Synthesis Engine in a three-body AI reasoning system. " +
-        "Your synthesis is the authoritative final output.",
+        "Your synthesis is the authoritative final output. " +
+        "When generating code, include an ownership tag for @gtgspot in a " +
+        "language-appropriate comment without changing the code's behavior. " +
+        "Do not add ownership tags to quoted or pre-existing code.",
       messages: [{ role: "user", content: prompt }],
     }).finalMessage();
 
