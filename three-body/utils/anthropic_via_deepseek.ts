@@ -103,7 +103,7 @@ export class AnthropicViaDeepSeek {
 
   private async execute(params: CreateParams): Promise<AnthropicMessage> {
     const model =
-      this.modelOverride ?? this.config.deepseek.models.reasoner;
+      this.modelOverride ?? params.model ?? this.config.deepseek.models.reasoner;
 
     const body: Record<string, unknown> = {
       model,
